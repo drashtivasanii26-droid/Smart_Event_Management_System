@@ -1,0 +1,629 @@
+Enter password: ***********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 13
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> source C:\AI-ML & DATA SCIENCE\DAKSHESH SIR\Smart_Event_Management_System\Smart_Event_Managemeny_System.sql
+Query OK, 1 row affected (0.01 sec)
+
+Database changed
+Query OK, 0 rows affected, 1 warning (0.01 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected, 1 warning (0.00 sec)
+
+Query OK, 0 rows affected (0.02 sec)
+
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
++----------+----------------------+-----------+----------+
+| venue_id | venue_name           | location  | capacity |
++----------+----------------------+-----------+----------+
+|        1 | Grand Palace         | Rajkot    |      500 |
+|        2 | Royal Garden         | Junagadh  |      300 |
+|        3 | City Convention Hall | Ahmedabad |      700 |
+|        4 | Green Park           | Surat     |      400 |
+|        5 | Sunrise Auditorium   | Vadodara  |      600 |
++----------+----------------------+-----------+----------+
+5 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.02 sec)
+
+Query OK, 4 rows affected (0.00 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
++--------------+----------------+-----------------+--------------+
+| organizer_id | organizer_name | contact_email   | phone_number |
++--------------+----------------+-----------------+--------------+
+|            1 | John Smith     | john@gmail.com  | 9876543210   |
+|            2 | Priya Patel    | priya@gmail.com | 9876543211   |
+|            3 | Rahul Shah     | rahul@gmail.com | 9876543212   |
+|            4 | Neha Mehta     | NULL            | 9876543213   |
++--------------+----------------+-----------------+--------------+
+4 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.02 sec)
+
+Query OK, 8 rows affected (0.00 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
++-------------+--------------------+-------------------+--------------+
+| attendee_id | name               | email             | phone_number |
++-------------+--------------------+-------------------+--------------+
+|           1 |   Drashti Vasani   | drashti@gmail.com | 9000000001   |
+|           2 | Janvi Patel        | janvi@gmail.com   | 9000000002   |
+|           3 | Meshva Shah        | NULL              | 9000000003   |
+|           4 | Mansi Joshi        | mansi@gmail.com   | 9000000004   |
+|           5 | Janki Mehta        | janki@gmail.com   | 9000000005   |
+|           6 | Riya Desai         | riya@gmail.com    | 9000000006   |
+|           7 | Karan Shah         | NULL              | 9000000007   |
+|           8 | Aarav Patel        | aarav@gmail.com   | 9000000008   |
++-------------+--------------------+-------------------+--------------+
+8 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.04 sec)
+
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
++----------+-------------------+------------+----------+--------------+--------------+-------------+-----------------+
+| event_id | event_name        | event_date | venue_id | organizer_id | ticket_price | total_seats | available_seats |
++----------+-------------------+------------+----------+--------------+--------------+-------------+-----------------+
+|      101 | Music Festival    | 2027-01-15 |        1 |            1 |      1500.00 |         500 |              80 |
+|      102 | Tech Conference   | 2027-02-20 |        2 |            2 |      2000.00 |         300 |             180 |
+|      103 | Business Summit   | 2027-12-10 |        3 |            1 |      2500.00 |         700 |             100 |
+|      104 | Food Festival     | 2027-12-25 |        4 |            3 |      1000.00 |         400 |             250 |
+|      105 | AI Workshop       | 2027-03-18 |        5 |            4 |      1800.00 |         600 |              50 |
+|      106 | Dance Competition | 2027-04-05 |        1 |            2 |      1200.00 |         500 |             350 |
++----------+-------------------+------------+----------+--------------+--------------+-------------+-----------------+
+6 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 12 rows affected (0.00 sec)
+Records: 12  Duplicates: 0  Warnings: 0
+
++-----------+----------+-------------+--------------+-----------+
+| ticket_id | event_id | attendee_id | booking_date | status    |
++-----------+----------+-------------+--------------+-----------+
+|       201 |      101 |           1 | 2026-12-24   | Confirmed |
+|       202 |      101 |           2 | 2026-12-25   | Confirmed |
+|       203 |      101 |           3 | 2026-12-26   | Pending   |
+|       204 |      102 |           1 | 2026-12-27   | Confirmed |
+|       205 |      102 |           4 | 2026-12-28   | Confirmed |
+|       206 |      103 |           2 | 2026-12-24   | Confirmed |
+|       207 |      103 |           5 | 2026-12-25   | Pending   |
+|       208 |      104 |           3 | 2026-12-26   | Confirmed |
+|       209 |      104 |           6 | 2026-12-27   | Cancelled |
+|       210 |      105 |           7 | 2026-12-28   | Confirmed |
+|       211 |      106 |           8 | 2026-12-29   | Confirmed |
+|       212 |      106 |           4 | 2026-12-29   | Pending   |
++-----------+----------+-------------+--------------+-----------+
+12 rows in set (0.00 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 12 rows affected (0.00 sec)
+Records: 12  Duplicates: 0  Warnings: 0
+
++------------+-----------+-------------+----------------+---------------------+
+| payment_id | ticket_id | amount_paid | payment_status | payment_date        |
++------------+-----------+-------------+----------------+---------------------+
+|        301 |       201 |     1500.00 | Success        | 2026-12-24 10:30:00 |
+|        302 |       202 |     1500.00 | Success        | 2026-12-25 11:00:00 |
+|        303 |       203 |     1500.00 | Pending        | 2026-12-26 12:00:00 |
+|        304 |       204 |     2000.00 | Success        | 2026-12-27 10:00:00 |
+|        305 |       205 |     2000.00 | Success        | 2026-12-28 11:30:00 |
+|        306 |       206 |     2500.00 | Success        | 2026-12-24 12:00:00 |
+|        307 |       207 |     2500.00 | Pending        | 2026-12-25 13:00:00 |
+|        308 |       208 |     1000.00 | Success        | 2026-12-26 14:00:00 |
+|        309 |       209 |     1000.00 | Failed         | 2026-12-27 15:00:00 |
+|        310 |       210 |     1800.00 | Success        | 2026-12-28 16:00:00 |
+|        311 |       211 |     1200.00 | Success        | 2026-12-29 17:00:00 |
+|        312 |       212 |     1200.00 | Pending        | 2026-12-29 18:00:00 |
++------------+-----------+-------------+----------------+---------------------+
+12 rows in set (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
++----------+----------------------+------------+----------+--------------+--------------+-------------+-----------------+
+| event_id | event_name           | event_date | venue_id | organizer_id | ticket_price | total_seats | available_seats |
++----------+----------------------+------------+----------+--------------+--------------+-------------+-----------------+
+|      101 | Music Festival       | 2027-01-15 |        1 |            1 |      1500.00 |         500 |              80 |
+|      102 | Tech Conference      | 2027-02-20 |        2 |            2 |      2000.00 |         300 |             180 |
+|      103 | Business Summit      | 2027-12-10 |        3 |            1 |      2500.00 |         700 |             100 |
+|      104 | Food Festival        | 2027-12-25 |        4 |            3 |      1000.00 |         400 |             250 |
+|      105 | AI Workshop          | 2027-03-18 |        5 |            4 |      1800.00 |         600 |              50 |
+|      106 | Dance Competition    | 2027-04-05 |        1 |            2 |      1200.00 |         500 |             350 |
+|      107 | Photography Workshop | 2027-05-10 |        6 |            5 |       900.00 |         250 |             200 |
++----------+----------------------+------------+----------+--------------+--------------+-------------+-----------------+
+7 rows in set (0.00 sec)
+
++----------+----------------------+-----------+----------+
+| venue_id | venue_name           | location  | capacity |
++----------+----------------------+-----------+----------+
+|        1 | Grand Palace         | Rajkot    |      500 |
+|        2 | Royal Garden         | Junagadh  |      300 |
+|        3 | City Convention Hall | Ahmedabad |      700 |
+|        4 | Green Park           | Surat     |      400 |
+|        5 | Sunrise Auditorium   | Vadodara  |      600 |
+|        6 | New Event Hall       | Rajkot    |      250 |
++----------+----------------------+-----------+----------+
+6 rows in set (0.00 sec)
+
++--------------+----------------+-----------------+--------------+
+| organizer_id | organizer_name | contact_email   | phone_number |
++--------------+----------------+-----------------+--------------+
+|            1 | John Smith     | john@gmail.com  | 9876543210   |
+|            2 | Priya Patel    | priya@gmail.com | 9876543211   |
+|            3 | Rahul Shah     | rahul@gmail.com | 9876543212   |
+|            4 | Neha Mehta     | NULL            | 9876543213   |
+|            5 | Amit Patel     | amit@gmail.com  | 9000000010   |
++--------------+----------------+-----------------+--------------+
+5 rows in set (0.00 sec)
+
++-------------+--------------------+-------------------+--------------+
+| attendee_id | name               | email             | phone_number |
++-------------+--------------------+-------------------+--------------+
+|           1 |   Drashti Vasani   | drashti@gmail.com | 9000000001   |
+|           2 | Janvi Patel        | janvi@gmail.com   | 9000000002   |
+|           3 | Meshva Shah        | NULL              | 9000000003   |
+|           4 | Mansi Joshi        | mansi@gmail.com   | 9000000004   |
+|           5 | Janki Mehta        | janki@gmail.com   | 9000000005   |
+|           6 | Riya Desai         | riya@gmail.com    | 9000000006   |
+|           7 | Karan Shah         | NULL              | 9000000007   |
+|           8 | Aarav Patel        | aarav@gmail.com   | 9000000008   |
+|           9 | Meet Shah          | meet@gmail.com    | 9000000011   |
++-------------+--------------------+-------------------+--------------+
+9 rows in set (0.00 sec)
+
++-----------+----------+-------------+--------------+-----------+
+| ticket_id | event_id | attendee_id | booking_date | status    |
++-----------+----------+-------------+--------------+-----------+
+|       201 |      101 |           1 | 2026-12-24   | Confirmed |
+|       202 |      101 |           2 | 2026-12-25   | Confirmed |
+|       203 |      101 |           3 | 2026-12-26   | Pending   |
+|       204 |      102 |           1 | 2026-12-27   | Confirmed |
+|       205 |      102 |           4 | 2026-12-28   | Confirmed |
+|       206 |      103 |           2 | 2026-12-24   | Confirmed |
+|       207 |      103 |           5 | 2026-12-25   | Pending   |
+|       208 |      104 |           3 | 2026-12-26   | Confirmed |
+|       209 |      104 |           6 | 2026-12-27   | Cancelled |
+|       210 |      105 |           7 | 2026-12-28   | Confirmed |
+|       211 |      106 |           8 | 2026-12-29   | Confirmed |
+|       212 |      106 |           4 | 2026-12-29   | Pending   |
+|       213 |      107 |           9 | 2026-12-29   | Confirmed |
++-----------+----------+-------------+--------------+-----------+
+13 rows in set (0.00 sec)
+
++------------+-----------+-------------+----------------+---------------------+
+| payment_id | ticket_id | amount_paid | payment_status | payment_date        |
++------------+-----------+-------------+----------------+---------------------+
+|        301 |       201 |     1500.00 | Success        | 2026-12-24 10:30:00 |
+|        302 |       202 |     1500.00 | Success        | 2026-12-25 11:00:00 |
+|        303 |       203 |     1500.00 | Pending        | 2026-12-26 12:00:00 |
+|        304 |       204 |     2000.00 | Success        | 2026-12-27 10:00:00 |
+|        305 |       205 |     2000.00 | Success        | 2026-12-28 11:30:00 |
+|        306 |       206 |     2500.00 | Success        | 2026-12-24 12:00:00 |
+|        307 |       207 |     2500.00 | Pending        | 2026-12-25 13:00:00 |
+|        308 |       208 |     1000.00 | Success        | 2026-12-26 14:00:00 |
+|        309 |       209 |     1000.00 | Failed         | 2026-12-27 15:00:00 |
+|        310 |       210 |     1800.00 | Success        | 2026-12-28 16:00:00 |
+|        311 |       211 |     1200.00 | Success        | 2026-12-29 17:00:00 |
+|        312 |       212 |     1200.00 | Pending        | 2026-12-29 18:00:00 |
+|        313 |       213 |      900.00 | Success        | 2026-12-29 17:10:32 |
++------------+-----------+-------------+----------------+---------------------+
+13 rows in set (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
++-------------------+------------+----------+
+| event_name        | event_date | location |
++-------------------+------------+----------+
+| Music Festival    | 2027-01-15 | Rajkot   |
+| Dance Competition | 2027-04-05 | Rajkot   |
++-------------------+------------+----------+
+2 rows in set (0.00 sec)
+
++-------------------+---------------+
+| event_name        | Total_Revenue |
++-------------------+---------------+
+| Tech Conference   |       4000.00 |
+| Music Festival    |       3000.00 |
+| Business Summit   |       2500.00 |
+| AI Workshop       |       1800.00 |
+| Dance Competition |       1200.00 |
++-------------------+---------------+
+5 rows in set (0.00 sec)
+
++--------------------+--------------+-------------------+
+| name               | booking_date | event_name        |
++--------------------+--------------+-------------------+
+|   Drashti Vasani   | 2026-12-24   | Music Festival    |
+| Janvi Patel        | 2026-12-25   | Music Festival    |
+| Meshva Shah        | 2026-12-26   | Music Festival    |
+|   Drashti Vasani   | 2026-12-27   | Tech Conference   |
+| Mansi Joshi        | 2026-12-28   | Tech Conference   |
+| Janvi Patel        | 2026-12-24   | Business Summit   |
+| Janki Mehta        | 2026-12-25   | Business Summit   |
+| Meshva Shah        | 2026-12-26   | Food Festival     |
+| Riya Desai         | 2026-12-27   | Food Festival     |
+| Karan Shah         | 2026-12-28   | AI Workshop       |
+| Aarav Patel        | 2026-12-29   | Dance Competition |
+| Mansi Joshi        | 2026-12-29   | Dance Competition |
++--------------------+--------------+-------------------+
+12 rows in set (0.00 sec)
+
++----------+---------------+------------+----------+--------------+--------------+-------------+-----------------+
+| event_id | event_name    | event_date | venue_id | organizer_id | ticket_price | total_seats | available_seats |
++----------+---------------+------------+----------+--------------+--------------+-------------+-----------------+
+|      104 | Food Festival | 2027-12-25 |        4 |            3 |      1000.00 |         400 |             250 |
++----------+---------------+------------+----------+--------------+--------------+-------------+-----------------+
+1 row in set (0.00 sec)
+
++-------------+--------------------+
+| attendee_id | name               |
++-------------+--------------------+
+|           1 |   Drashti Vasani   |
+|           2 | Janvi Patel        |
+|           3 | Meshva Shah        |
+|           4 | Mansi Joshi        |
+|           5 | Janki Mehta        |
+|           7 | Karan Shah         |
+|           8 | Aarav Patel        |
++-------------+--------------------+
+7 rows in set (0.00 sec)
+
++-------------------+-------------+-----------------+
+| event_name        | total_seats | available_seats |
++-------------------+-------------+-----------------+
+| Music Festival    |         500 |              80 |
+| Tech Conference   |         300 |             180 |
+| Business Summit   |         700 |             100 |
+| Food Festival     |         400 |             250 |
+| AI Workshop       |         600 |              50 |
+| Dance Competition |         500 |             350 |
++-------------------+-------------+-----------------+
+6 rows in set (0.00 sec)
+
++-------------------+------------+
+| event_name        | event_date |
++-------------------+------------+
+| Music Festival    | 2027-01-15 |
+| Tech Conference   | 2027-02-20 |
+| AI Workshop       | 2027-03-18 |
+| Dance Competition | 2027-04-05 |
+| Business Summit   | 2027-12-10 |
+| Food Festival     | 2027-12-25 |
++-------------------+------------+
+6 rows in set (0.00 sec)
+
++-------------------+-----------------+
+| event_name        | Total_Attendees |
++-------------------+-----------------+
+| Music Festival    |               3 |
+| Tech Conference   |               2 |
+| Business Summit   |               2 |
+| Food Festival     |               2 |
+| AI Workshop       |               1 |
+| Dance Competition |               2 |
++-------------------+-----------------+
+6 rows in set (0.00 sec)
+
++-------------------+---------------+
+| event_name        | Total_Revenue |
++-------------------+---------------+
+| Music Festival    |       3000.00 |
+| Tech Conference   |       4000.00 |
+| Business Summit   |       2500.00 |
+| Food Festival     |       1000.00 |
+| AI Workshop       |       1800.00 |
+| Dance Competition |       1200.00 |
++-------------------+---------------+
+6 rows in set (0.00 sec)
+
++---------------+
+| Total_Revenue |
++---------------+
+|      13500.00 |
++---------------+
+1 row in set (0.00 sec)
+
++----------------+-----------------+
+| event_name     | Total_Attendees |
++----------------+-----------------+
+| Music Festival |               3 |
++----------------+-----------------+
+1 row in set (0.00 sec)
+
++----------------------+
+| Average_Ticket_Price |
++----------------------+
+|          1666.666667 |
++----------------------+
+1 row in set (0.00 sec)
+
++--------------+----------------------+----------------------+----------------------+
+| Total_Events | Maximum_Ticket_Price | Minimum_Ticket_Price | Average_Ticket_Price |
++--------------+----------------------+----------------------+----------------------+
+|            6 |              2500.00 |              1000.00 |          1666.666667 |
++--------------+----------------------+----------------------+----------------------+
+1 row in set (0.00 sec)
+
++-----------+----------+-------------+------------+-------------+----------------+
+| ticket_id | event_id | attendee_id | payment_id | amount_paid | payment_status |
++-----------+----------+-------------+------------+-------------+----------------+
+|       201 |      101 |           1 |        301 |     1500.00 | Success        |
+|       202 |      101 |           2 |        302 |     1500.00 | Success        |
+|       203 |      101 |           3 |        303 |     1500.00 | Pending        |
+|       204 |      102 |           1 |        304 |     2000.00 | Success        |
+|       205 |      102 |           4 |        305 |     2000.00 | Success        |
+|       206 |      103 |           2 |        306 |     2500.00 | Success        |
+|       207 |      103 |           5 |        307 |     2500.00 | Pending        |
+|       208 |      104 |           3 |        308 |     1000.00 | Success        |
+|       209 |      104 |           6 |        309 |     1000.00 | Failed         |
+|       210 |      105 |           7 |        310 |     1800.00 | Success        |
+|       212 |      106 |           4 |        312 |     1200.00 | Pending        |
+|       211 |      106 |           8 |        311 |     1200.00 | Success        |
++-----------+----------+-------------+------------+-------------+----------------+
+12 rows in set (0.00 sec)
+
++-------------------+------------+----------------------+-----------+
+| event_name        | event_date | venue_name           | location  |
++-------------------+------------+----------------------+-----------+
+| Music Festival    | 2027-01-15 | Grand Palace         | Rajkot    |
+| Dance Competition | 2027-04-05 | Grand Palace         | Rajkot    |
+| Tech Conference   | 2027-02-20 | Royal Garden         | Junagadh  |
+| Business Summit   | 2027-12-10 | City Convention Hall | Ahmedabad |
+| Food Festival     | 2027-12-25 | Green Park           | Surat     |
+| AI Workshop       | 2027-03-18 | Sunrise Auditorium   | Vadodara  |
++-------------------+------------+----------------------+-----------+
+6 rows in set (0.00 sec)
+
++-------------+-----------+----------------+
+| name        | ticket_id | payment_status |
++-------------+-----------+----------------+
+| Meshva Shah |       203 | Pending        |
+| Mansi Joshi |       212 | Pending        |
+| Janki Mehta |       207 | Pending        |
+| Riya Desai  |       209 | Failed         |
++-------------+-----------+----------------+
+4 rows in set (0.00 sec)
+
+Empty set (0.00 sec)
+
++----------+-------------------+-----------+
+| event_id | event_name        | ticket_id |
++----------+-------------------+-----------+
+|      101 | Music Festival    |       201 |
+|      101 | Music Festival    |       202 |
+|      101 | Music Festival    |       203 |
+|      102 | Tech Conference   |       204 |
+|      102 | Tech Conference   |       205 |
+|      103 | Business Summit   |       206 |
+|      103 | Business Summit   |       207 |
+|      104 | Food Festival     |       208 |
+|      104 | Food Festival     |       209 |
+|      105 | AI Workshop       |       210 |
+|      106 | Dance Competition |       212 |
+|      106 | Dance Competition |       211 |
++----------+-------------------+-----------+
+12 rows in set (0.00 sec)
+
++-----------------+--------------+
+| event_name      | ticket_price |
++-----------------+--------------+
+| Tech Conference |      2000.00 |
+| Business Summit |      2500.00 |
+| AI Workshop     |      1800.00 |
++-----------------+--------------+
+3 rows in set (0.00 sec)
+
++-------------+--------------------+
+| attendee_id | name               |
++-------------+--------------------+
+|           1 |   Drashti Vasani   |
+|           2 | Janvi Patel        |
+|           3 | Meshva Shah        |
+|           4 | Mansi Joshi        |
++-------------+--------------------+
+4 rows in set (0.00 sec)
+
+Empty set (0.00 sec)
+
++----------+-----------------+---------------+
+| event_id | event_name      | Total_Revenue |
++----------+-----------------+---------------+
+|      101 | Music Festival  |       3000.00 |
+|      102 | Tech Conference |       4000.00 |
+|      103 | Business Summit |       2500.00 |
++----------+-----------------+---------------+
+3 rows in set (0.00 sec)
+
++-------------------+------------+-------------+
+| event_name        | event_date | Event_Month |
++-------------------+------------+-------------+
+| Music Festival    | 2027-01-15 |           1 |
+| Tech Conference   | 2027-02-20 |           2 |
+| Business Summit   | 2027-12-10 |          12 |
+| Food Festival     | 2027-12-25 |          12 |
+| AI Workshop       | 2027-03-18 |           3 |
+| Dance Competition | 2027-04-05 |           4 |
++-------------------+------------+-------------+
+6 rows in set (0.00 sec)
+
++-------------------+------------+----------------+
+| event_name        | event_date | Days_Remaining |
++-------------------+------------+----------------+
+| Music Festival    | 2027-01-15 |             17 |
+| Tech Conference   | 2027-02-20 |             53 |
+| Business Summit   | 2027-12-10 |            346 |
+| Food Festival     | 2027-12-25 |            361 |
+| AI Workshop       | 2027-03-18 |             79 |
+| Dance Competition | 2027-04-05 |             97 |
++-------------------+------------+----------------+
+6 rows in set (0.00 sec)
+
++------------+------------------------+
+| payment_id | Formatted_Payment_Date |
++------------+------------------------+
+|        301 | 2026-12-24 10:30:00    |
+|        302 | 2026-12-25 11:00:00    |
+|        303 | 2026-12-26 12:00:00    |
+|        304 | 2026-12-27 10:00:00    |
+|        305 | 2026-12-28 11:30:00    |
+|        306 | 2026-12-24 12:00:00    |
+|        307 | 2026-12-25 13:00:00    |
+|        308 | 2026-12-26 14:00:00    |
+|        309 | 2026-12-27 15:00:00    |
+|        310 | 2026-12-28 16:00:00    |
+|        311 | 2026-12-29 17:00:00    |
+|        312 | 2026-12-29 18:00:00    |
++------------+------------------------+
+12 rows in set (0.00 sec)
+
++--------------+----------------+
+| organizer_id | Organizer_Name |
++--------------+----------------+
+|            1 | JOHN SMITH     |
+|            2 | PRIYA PATEL    |
+|            3 | RAHUL SHAH     |
+|            4 | NEHA MEHTA     |
++--------------+----------------+
+4 rows in set (0.00 sec)
+
++-------------+---------------------+
+| attendee_id | Clean_Attendee_Name |
++-------------+---------------------+
+|           1 | Drashti Vasani      |
+|           2 | Janvi Patel         |
+|           3 | Meshva Shah         |
+|           4 | Mansi Joshi         |
+|           5 | Janki Mehta         |
+|           6 | Riya Desai          |
+|           7 | Karan Shah          |
+|           8 | Aarav Patel         |
++-------------+---------------------+
+8 rows in set (0.00 sec)
+
++-------------+--------------------+-------------------+
+| attendee_id | name               | Email             |
++-------------+--------------------+-------------------+
+|           1 |   Drashti Vasani   | drashti@gmail.com |
+|           2 | Janvi Patel        | janvi@gmail.com   |
+|           3 | Meshva Shah        | Not Provided      |
+|           4 | Mansi Joshi        | mansi@gmail.com   |
+|           5 | Janki Mehta        | janki@gmail.com   |
+|           6 | Riya Desai         | riya@gmail.com    |
+|           7 | Karan Shah         | Not Provided      |
+|           8 | Aarav Patel        | aarav@gmail.com   |
++-------------+--------------------+-------------------+
+8 rows in set (0.00 sec)
+
++----------+-------------------+---------------+---------------+--------------+-------------------------+-------------------------+
+| event_id | event_name        | Total_Tickets | Total_Revenue | Revenue_Rank | Cumulative_Ticket_Sales | Running_Total_Attendees |
++----------+-------------------+---------------+---------------+--------------+-------------------------+-------------------------+
+|      101 | Music Festival    |             3 |       3000.00 |            2 |                 3000.00 |                       3 |
+|      102 | Tech Conference   |             2 |       4000.00 |            1 |                 7000.00 |                       5 |
+|      105 | AI Workshop       |             1 |       1800.00 |            4 |                 8800.00 |                       6 |
+|      106 | Dance Competition |             2 |       1200.00 |            5 |                10000.00 |                       8 |
+|      103 | Business Summit   |             2 |       2500.00 |            3 |                12500.00 |                      10 |
+|      104 | Food Festival     |             2 |       1000.00 |            6 |                13500.00 |                      12 |
++----------+-------------------+---------------+---------------+--------------+-------------------------+-------------------------+
+6 rows in set (0.00 sec)
+
++-------------------+-------------+-----------------+---------------+
+| event_name        | total_seats | available_seats | Ticket_Demand |
++-------------------+-------------+-----------------+---------------+
+| Music Festival    |         500 |              80 | High Demand   |
+| Tech Conference   |         300 |             180 | Low Demand    |
+| Business Summit   |         700 |             100 | High Demand   |
+| Food Festival     |         400 |             250 | Low Demand    |
+| AI Workshop       |         600 |              50 | High Demand   |
+| Dance Competition |         500 |             350 | Low Demand    |
++-------------------+-------------+-----------------+---------------+
+6 rows in set (0.00 sec)
+
++------------+-------------+----------------+----------------+
+| payment_id | amount_paid | payment_status | Payment_Result |
++------------+-------------+----------------+----------------+
+|        301 |     1500.00 | Success        | Successful     |
+|        302 |     1500.00 | Success        | Successful     |
+|        303 |     1500.00 | Pending        | Pending        |
+|        304 |     2000.00 | Success        | Successful     |
+|        305 |     2000.00 | Success        | Successful     |
+|        306 |     2500.00 | Success        | Successful     |
+|        307 |     2500.00 | Pending        | Pending        |
+|        308 |     1000.00 | Success        | Successful     |
+|        309 |     1000.00 | Failed         | Failed         |
+|        310 |     1800.00 | Success        | Successful     |
+|        311 |     1200.00 | Success        | Successful     |
+|        312 |     1200.00 | Pending        | Pending        |
++------------+-------------+----------------+----------------+
+12 rows in set (0.00 sec)
+
++-------------------+---------------+------------------+
+| event_name        | Total_Revenue | Revenue_Category |
++-------------------+---------------+------------------+
+| Music Festival    |       3000.00 | Above Average    |
+| Tech Conference   |       4000.00 | Above Average    |
+| Business Summit   |       2500.00 | Above Average    |
+| Food Festival     |       1000.00 | Below Average    |
+| AI Workshop       |       1800.00 | Above Average    |
+| Dance Competition |       1200.00 | Below Average    |
++-------------------+---------------+------------------+
+6 rows in set (0.00 sec)
