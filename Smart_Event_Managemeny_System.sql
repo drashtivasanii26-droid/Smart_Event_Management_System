@@ -19,8 +19,68 @@ DROP TABLE IF EXISTS Attendees;
 DROP TABLE IF EXISTS Organizers;
 DROP TABLE IF EXISTS Venues;
 
+
 -- =====================================================
--- 1. EVENTS TABLE
+-- 1. VENUES TABLE
+-- =====================================================
+
+CREATE TABLE Venues (
+    venue_id INT PRIMARY KEY,
+    venue_name VARCHAR(100),
+    location VARCHAR(100),
+    capacity INT
+);
+
+INSERT INTO Venues VALUES
+(1, 'Grand Palace', 'Rajkot', 500),
+(2, 'Royal Garden', 'Junagadh', 300),
+(3, 'City Convention Hall', 'Ahmedabad', 700),
+(4, 'Green Park', 'Surat', 400),
+(5, 'Sunrise Auditorium', 'Vadodara', 600);
+
+
+-- =====================================================
+-- 2. ORGANIZERS TABLE
+-- =====================================================
+
+CREATE TABLE Organizers (
+    organizer_id INT PRIMARY KEY,
+    organizer_name VARCHAR(100),
+    contact_email VARCHAR(100),
+    phone_number VARCHAR(15)
+);
+
+INSERT INTO Organizers VALUES
+(1, 'John Smith', 'john@gmail.com', '9876543210'),
+(2, 'Priya Patel', 'priya@gmail.com', '9876543211'),
+(3, 'Rahul Shah', 'rahul@gmail.com', '9876543212'),
+(4, 'Neha Mehta', NULL, '9876543213');
+
+
+-- =====================================================
+-- 3. ATTENDEES TABLE
+-- =====================================================
+
+CREATE TABLE Attendees (
+    attendee_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100),
+    phone_number VARCHAR(15)
+);
+
+INSERT INTO Attendees VALUES
+(1, '  Drashti Vasani  ', 'drashti@gmail.com', '9000000001'),
+(2, 'Janvi Patel', 'janvi@gmail.com', '9000000002'),
+(3, 'Meshva Shah', NULL, '9000000003'),
+(4, 'Mansi Joshi', 'mansi@gmail.com', '9000000004'),
+(5, 'Janki Mehta', 'janki@gmail.com', '9000000005'),
+(6, 'Riya Desai', 'riya@gmail.com', '9000000006'),
+(7, 'Karan Shah', NULL, '9000000007'),
+(8, 'Aarav Patel', 'aarav@gmail.com', '9000000008');
+
+
+-- =====================================================
+-- 4. EVENTS TABLE
 -- =====================================================
 
 CREATE TABLE Events (
@@ -52,72 +112,17 @@ INSERT INTO Events VALUES
 (105, 'AI Workshop', '2027-03-18', 5, 4, 1800, 600, 50),
 (106, 'Dance Competition', '2027-04-05', 1, 2, 1200, 500, 350);
 
+-- Display Events First
 SELECT * FROM Events;
 
--- =====================================================
--- 2. VENUES TABLE
--- =====================================================
 
-CREATE TABLE Venues (
-    venue_id INT PRIMARY KEY,
-    venue_name VARCHAR(100),
-    location VARCHAR(100),
-    capacity INT
-);
-
-INSERT INTO Venues VALUES
-(1, 'Grand Palace', 'Rajkot', 500),
-(2, 'Royal Garden', 'Junagadh', 300),
-(3, 'City Convention Hall', 'Ahmedabad', 700),
-(4, 'Green Park', 'Surat', 400),
-(5, 'Sunrise Auditorium', 'Vadodara', 600);
+-- =====================================================
+-- DISPLAY OTHER TABLES
+-- =====================================================
 
 SELECT * FROM Venues;
-
-
--- =====================================================
--- 3. ORGANIZERS TABLE
--- =====================================================
-
-CREATE TABLE Organizers (
-    organizer_id INT PRIMARY KEY,
-    organizer_name VARCHAR(100),
-    contact_email VARCHAR(100),
-    phone_number VARCHAR(15)
-);
-
-INSERT INTO Organizers VALUES
-(1, 'John Smith', 'john@gmail.com', '9876543210'),
-(2, 'Priya Patel', 'priya@gmail.com', '9876543211'),
-(3, 'Rahul Shah', 'rahul@gmail.com', '9876543212'),
-(4, 'Neha Mehta', NULL, '9876543213');
-
 SELECT * FROM Organizers;
-
-
--- =====================================================
--- 4. ATTENDEES TABLE
--- =====================================================
-
-CREATE TABLE Attendees (
-    attendee_id INT PRIMARY KEY,
-    name VARCHAR(100),
-    email VARCHAR(100),
-    phone_number VARCHAR(15)
-);
-
-INSERT INTO Attendees VALUES
-(1, '  Drashti Vasani  ', 'drashti@gmail.com', '9000000001'),
-(2, 'Janvi Patel', 'janvi@gmail.com', '9000000002'),
-(3, 'Meshva Shah', NULL, '9000000003'),
-(4, 'Mansi Joshi', 'mansi@gmail.com', '9000000004'),
-(5, 'Janki Mehta', 'janki@gmail.com', '9000000005'),
-(6, 'Riya Desai', 'riya@gmail.com', '9000000006'),
-(7, 'Karan Shah', NULL, '9000000007'),
-(8, 'Aarav Patel', 'aarav@gmail.com', '9000000008');
-
 SELECT * FROM Attendees;
-
 
 
 -- =====================================================
@@ -188,9 +193,13 @@ INSERT INTO Payments VALUES
 
 SELECT * FROM Payments;
 
+
+-- =====================================================
 -- IMPLEMENT CRUD OPERATIONS
+-- =====================================================
 
 -- ADD
+
 INSERT INTO Venues
 VALUES (6, 'New Event Hall', 'Rajkot', 250);
 
@@ -210,6 +219,7 @@ VALUES (213, 107, 9, CURDATE(), 'Confirmed');
 INSERT INTO Payments
 VALUES (313, 213, 900, 'Success', NOW());
 
+
 -- READ
 
 SELECT * FROM Events;
@@ -218,6 +228,7 @@ SELECT * FROM Organizers;
 SELECT * FROM Attendees;
 SELECT * FROM Tickets;
 SELECT * FROM Payments;
+
 
 -- UPDATE
 
@@ -245,6 +256,7 @@ UPDATE Payments
 SET amount_paid = 1000
 WHERE payment_id = 313;
 
+
 -- DELETE
 
 DELETE FROM Payments WHERE payment_id = 313;
@@ -255,7 +267,9 @@ DELETE FROM Organizers WHERE organizer_id = 5;
 DELETE FROM Venues WHERE venue_id = 6;
 
 
--- Use SQL Clauses(WHERE , HAVING, LIMIT)
+-- =====================================================
+-- USE SQL CLAUSES (WHERE, HAVING, LIMIT)
+-- =====================================================
 
 -- 1. Get upcoming events in a specific city.
 
@@ -292,7 +306,10 @@ JOIN Events e
 ON t.event_id = e.event_id
 WHERE t.booking_date >= CURDATE() - INTERVAL 7 DAY;
 
--- Apply SQL Operators (AND, OR, NOT)
+
+-- =====================================================
+-- APPLY SQL OPERATORS (AND, OR, NOT)
+-- =====================================================
 
 -- 1. December events having more than 50% available seats.
 
@@ -320,7 +337,10 @@ SELECT event_name, total_seats, available_seats
 FROM Events
 WHERE NOT (available_seats = 0);
 
--- Sorting & Grouping Data
+
+-- =====================================================
+-- SORTING & GROUPING DATA
+-- =====================================================
 
 -- 1. Sort events by date in ascending order.
 
@@ -356,7 +376,10 @@ LEFT JOIN Payments p
 ON t.ticket_id = p.ticket_id
 GROUP BY e.event_id, e.event_name;
 
--- Aggreagte Functions
+
+-- =====================================================
+-- AGGREGATE FUNCTIONS
+-- =====================================================
 
 -- 1. Calculate total revenue generated from all events.
 
@@ -383,7 +406,9 @@ SELECT AVG(ticket_price) AS Average_Ticket_Price
 FROM Events;
 
 
--- Additional Aggregate Functions
+-- =====================================================
+-- ADDITIONAL AGGREGATE FUNCTIONS
+-- =====================================================
 
 SELECT
     COUNT(*) AS Total_Events,
@@ -392,7 +417,10 @@ SELECT
     AVG(ticket_price) AS Average_Ticket_Price
 FROM Events;
 
--- Primary & Foreign Keys Relationships 
+
+-- =====================================================
+-- PRIMARY & FOREIGN KEYS RELATIONSHIPS
+-- =====================================================
 
 -- Primary Keys and Foreign Keys are established
 -- during CREATE TABLE statements.
@@ -413,7 +441,10 @@ FROM Tickets t
 JOIN Payments p
 ON t.ticket_id = p.ticket_id;
 
--- Implementing Joins
+
+-- =====================================================
+-- IMPLEMENTING JOINS
+-- =====================================================
 
 -- 1. INNER JOIN
 -- Event details with venue information.
@@ -462,7 +493,9 @@ SELECT e.event_id,
 FROM Events e
 LEFT JOIN Tickets t
 ON e.event_id = t.event_id
+
 UNION
+
 SELECT e.event_id,
        e.event_name,
        t.ticket_id
@@ -470,13 +503,19 @@ FROM Events e
 RIGHT JOIN Tickets t
 ON e.event_id = t.event_id;
 
--- Use Subqueries
+
+-- =====================================================
+-- USE SUBQUERIES
+-- =====================================================
 
 -- 1. Find events having ticket prices above average.
 
 SELECT event_name, ticket_price
 FROM Events
-WHERE ticket_price > (SELECT AVG(ticket_price) FROM Events);
+WHERE ticket_price > (
+    SELECT AVG(ticket_price)
+    FROM Events
+);
 
 
 -- 2. Identify attendees who booked tickets for multiple events.
@@ -531,7 +570,10 @@ HAVING SUM(p.amount_paid) >
     ) AS Revenue_Table
 );
 
--- Date & Time Function
+
+-- =====================================================
+-- DATE & TIME FUNCTIONS
+-- =====================================================
 
 -- 1. Extract the month from event_date.
 
@@ -560,7 +602,10 @@ SELECT payment_id,
        ) AS Formatted_Payment_Date
 FROM Payments;
 
--- Use String Manipulation Functions
+
+-- =====================================================
+-- USE STRING MANIPULATION FUNCTIONS
+-- =====================================================
 
 -- 1. Convert all organizer names to uppercase.
 
@@ -583,7 +628,10 @@ SELECT attendee_id,
        COALESCE(email, 'Not Provided') AS Email
 FROM Attendees;
 
--- Window Functions
+
+-- =====================================================
+-- WINDOW FUNCTIONS
+-- =====================================================
 
 -- Calculate revenue and attendee details for every event.
 
@@ -645,7 +693,10 @@ SELECT
 FROM Event_Summary
 ORDER BY event_date;
 
--- Apply SQL CASE Expression
+
+-- =====================================================
+-- APPLY SQL CASE EXPRESSION
+-- =====================================================
 
 -- 1. Categorize events based on available seats.
 
@@ -697,9 +748,11 @@ SELECT
 
     CASE
         WHEN SUM(p.amount_paid) >
-             (SELECT AVG(amount_paid)
-              FROM Payments
-              WHERE payment_status = 'Success')
+             (
+                 SELECT AVG(amount_paid)
+                 FROM Payments
+                 WHERE payment_status = 'Success'
+             )
         THEN 'Above Average'
 
         ELSE 'Below Average'
@@ -712,6 +765,3 @@ JOIN Payments p
 ON t.ticket_id = p.ticket_id
 WHERE p.payment_status = 'Success'
 GROUP BY e.event_id, e.event_name;
-
-
-
