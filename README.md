@@ -927,7 +927,7 @@ Passionate about SQL, Python, and Data Analytics. Interested in transforming str
 
 <div align="center">
 
-## 💙 THANK YOU FOR VISITING!
+##  THANK YOU FOR VISITING!
 
 ### Turning Data into Meaningful Insights
 
